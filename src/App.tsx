@@ -748,63 +748,83 @@ export default function App() {
         </div>
       </section>
 
-      {/* ── Frase de marca ── */}
-      <section className="px-4 md:px-8">
-        <div style={{ maxWidth: 1180, background: C.tinta, color: '#F4EFE7', borderRadius: 32 }} className="mx-auto px-7 md:px-16 py-16 md:py-24 flex flex-col gap-6">
-          <Bolt w={26} h={44} />
-          <blockquote style={{ ...TIT, fontWeight: 900, fontSize: 'clamp(34px, 5.5vw, 64px)', lineHeight: 1, letterSpacing: '-0.04em', margin: 0, maxWidth: '18ch' }}>
-            Póntelo porque quieres. No para que te lo noten. Para sentirte tú.
-          </blockquote>
+      {/* ── Statement ── */}
+      <section style={{ background: C.tinta, color: '#F4EFE7' }}>
+        <div style={{ maxWidth: 1120 }} className="mx-auto px-6 md:px-16 py-24 grid md:grid-cols-[1fr_auto] gap-12 items-center">
+          <div className="flex flex-col gap-8">
+            <Etiqueta color={C.oro}>Euphoria · Accesorios</Etiqueta>
+            <blockquote style={{ ...TIT, fontWeight: 900, letterSpacing: '-0.04em', fontSize: 'clamp(32px, 5vw, 56px)', lineHeight: 1.15, margin: 0, maxWidth: '22ch' }}>
+              Póntelo porque quieres.<br />No para que te lo noten.<br />Para sentirte tú.
+            </blockquote>
+          </div>
+          <Bolt w={56} h={92} />
         </div>
       </section>
 
       {/* ── Cómo comprar ── */}
-      <section style={{ background: '#fff' }}>
-        <div style={{ maxWidth: 1120 }} className="mx-auto px-5 md:px-16 py-20 md:py-24">
-          <h2 style={{ ...TIT, fontSize: 'clamp(28px, 4vw, 42px)', lineHeight: 1.1, margin: '0 0 32px' }}>
-            Tu pieza, en tres pasos.
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <section style={{ background: C.arena }}>
+        <div style={{ maxWidth: 1120 }} className="mx-auto px-6 md:px-16 py-20 md:py-28">
+          <div className="flex flex-col gap-3 mb-12">
+            <Etiqueta>Cómo comprar</Etiqueta>
+            <h2 style={{ ...TIT, fontSize: 'clamp(28px, 4vw, 44px)', lineHeight: 1.1, margin: 0 }}>
+              Tu pieza, en tres pasos.
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
               ['Elige', 'Agrega a tu bolsa las piezas que te enamoren. Todo lo que ves está disponible.'],
               ['Déjanos tus datos', 'Completa la dirección de envío. Tu pedido nos llega al instante con un número de seguimiento.'],
-              ['Confirmamos y enviamos', 'Te escribimos para confirmar el pago y el costo de envío, y despachamos a toda Colombia.'],
+              ['Confirmamos y enviamos', 'Te contactamos para confirmar el pago y el costo de envío, y despachamos a toda Colombia.'],
             ].map(([t, d], i) => (
-              <div key={t} className="flex flex-col gap-3 p-7" style={{ background: C.arena, borderRadius: 24 }}>
-                <span style={{ width: 36, height: 36, borderRadius: 999, background: C.rojo, color: '#fff', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 16 }}>{i + 1}</span>
-                <p style={{ ...TIT, fontWeight: 700, fontSize: 20, margin: 0, letterSpacing: '-0.01em' }}>{t}</p>
-                <p style={{ fontSize: 15, color: C.gris, margin: 0, lineHeight: 1.6 }}>{d}</p>
+              <div key={t} className="flex flex-col gap-4 p-7" style={{ background: '#fff', border: `1px solid ${C.borde}`, borderRadius: 22 }}>
+                <span style={{ ...TIT, fontWeight: 900, fontSize: 34, color: C.rojo, lineHeight: 1 }}>0{i + 1}</span>
+                <p style={{ ...TIT, fontWeight: 700, fontSize: 22, margin: 0 }}>{t}</p>
+                <p style={{ fontSize: 14, color: C.gris, margin: 0, fontWeight: 400, lineHeight: 1.6 }}>{d}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── Footer ── */}
-      <footer style={{ background: C.arena, borderTop: `1px solid ${C.linea}` }}>
-        <div style={{ maxWidth: 1120 }} className="mx-auto px-5 md:px-16 py-12 flex flex-col md:flex-row justify-between gap-8">
+      {/* ── CTA final ── */}
+      <section style={{ background: C.rojo, color: '#F4EFE7' }}>
+        <div style={{ maxWidth: 1120 }} className="mx-auto px-6 md:px-16 py-16 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex flex-col gap-3">
-            <Logo />
-            <p style={{ fontSize: 14, color: C.gris, margin: 0 }}>Ser vos, eso es revolución.</p>
+            <Etiqueta color="rgba(255,255,255,0.75)">¿Lista para pedir?</Etiqueta>
+            <p style={{ ...TIT, fontSize: 'clamp(26px, 4vw, 40px)', margin: 0, lineHeight: 1.15 }}>
+              Tu próxima pieza<br />te está esperando.
+            </p>
           </div>
-          <div className="flex flex-col gap-2">
-            <span style={{ fontSize: 13, fontWeight: 700, color: C.tinta }}>Contacto</span>
+          <a href="#catalogo" className="flex items-center gap-3 flex-none hover:opacity-90 transition-opacity"
+            style={{ background: '#fff', color: C.tinta, fontSize: 15, padding: '15px 30px', borderRadius: 999, textDecoration: 'none', fontFamily: SANS, fontWeight: 600 }}>
+            <Bolt w={9} h={15} />
+            Ver catálogo
+          </a>
+        </div>
+      </section>
+
+      {/* ── Footer ── */}
+      <footer style={{ background: C.tinta, color: '#F4EFE7', borderTop: '1px solid #2A2724' }}>
+        <div style={{ maxWidth: 1120 }} className="mx-auto px-6 md:px-16 py-12 flex flex-col md:flex-row justify-between gap-8">
+          <Logo dark />
+          <div className="flex flex-col gap-3">
+            <span style={{ fontSize: 12, color: '#5C544A', fontFamily: SANS }}>Contacto</span>
             {whatsapp && (
-              <a href={contacto} target="_blank" rel="noopener noreferrer" className="hover:text-[#C4241E] transition-colors" style={{ fontSize: 15, color: C.gris, textDecoration: 'none' }}>
+              <a href={contacto} target="_blank" rel="noopener noreferrer" className="hover:text-[#FFFFFF] transition-colors" style={{ fontSize: 14, color: C.grisClaro, textDecoration: 'none', fontWeight: 400 }}>
                 WhatsApp
               </a>
             )}
-            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="hover:text-[#C4241E] transition-colors" style={{ fontSize: 15, color: C.gris, textDecoration: 'none' }}>
-              Instagram · @euphoriaby.dz
+            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="hover:text-[#FFFFFF] transition-colors" style={{ fontSize: 14, color: C.grisClaro, textDecoration: 'none', fontWeight: 400 }}>
+              @euphoriaby.dz · Instagram
             </a>
           </div>
         </div>
-        <div style={{ borderTop: `1px solid ${C.linea}`, maxWidth: 1120 }} className="mx-auto px-5 md:px-16 py-5">
-          <p style={{ fontSize: 13, color: C.grisClaro, margin: 0 }}>
+        <div style={{ borderTop: '1px solid #2A2724', maxWidth: 1120 }} className="mx-auto px-6 md:px-16 py-5">
+          <p style={{ fontSize: 14, color: '#5C544A', margin: 0, fontWeight: 400 }}>
             © {new Date().getFullYear()} Euphoria · Medellín, Colombia
             {' · '}
-            <button onClick={() => setVerPolitica(true)} className="hover:text-[#C4241E] transition-colors"
-              style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'inherit', font: 'inherit', textDecoration: 'underline' }}>
+            <button onClick={() => setVerPolitica(true)} className="hover:text-[#FFFFFF] transition-colors"
+              style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'inherit', font: 'inherit', letterSpacing: 'inherit', textDecoration: 'underline' }}>
               Política de tratamiento de datos
             </button>
           </p>
