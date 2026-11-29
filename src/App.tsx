@@ -72,15 +72,15 @@ const DEPARTAMENTOS = [
 ]
 
 const POR_PAGINA = 24
-const SANS = "'Urbanist', sans-serif"
-// Estilo "Suave vino" (el mismo de la app de facturación y la factura):
-// vinotinto, fondo blanco, letra Urbanist (sustituto gratuito de Gilroy), formas de píldora.
+const SANS = "'Outfit', sans-serif"
+// Identidad Euphoria: rojo chile como protagonista, portada oscura, fondo blanco,
+// letra Outfit (la gratuita más parecida a Gilroy) y formas de píldora.
 const C = {
   tinta: '#14120F', crema: '#FFFFFF', arena: '#FAF8F8', borde: '#ECE6E6', papel: '#FFFFFF',
-  rojo: '#6A1120', rojoOsc: '#4A0B16', oro: '#C89A2E', gris: '#7b6a60', grisClaro: '#A89C90',
-  tinte: '#F3E4E6', linea: '#F0ECEC', suave: '#5b4a42',
+  rojo: '#C4241E', rojoOsc: '#a51e19', oro: '#E8B923', gris: '#7b6a60', grisClaro: '#A89C90',
+  tinte: '#FBE9E7', linea: '#F0ECEC', suave: '#5b4a42',
 }
-const TIT = { fontFamily: "'Urbanist', sans-serif", fontWeight: 800, letterSpacing: '-0.025em' } as const
+const TIT = { fontFamily: "'Outfit', sans-serif", fontWeight: 800, letterSpacing: '-0.025em' } as const
 
 const pesos = (n: number) => '$' + Math.round(n).toLocaleString('es-CO')
 
@@ -322,7 +322,7 @@ function Boton({ children, onClick, disabled = false, claro = false, full = fals
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`transition-colors duration-200 ${full ? 'w-full' : ''} ${disabled ? '' : claro ? 'hover:bg-[#F3E4E6]' : 'hover:bg-[#4A0B16]'}`}
+      className={`transition-colors duration-200 ${full ? 'w-full' : ''} ${disabled ? '' : claro ? 'hover:bg-[#FBE9E7]' : 'hover:bg-[#a51e19]'}`}
       style={{
         background: disabled ? '#E3D9D9' : claro ? '#fff' : C.rojo,
         color: claro ? C.tinta : C.crema,
@@ -538,18 +538,29 @@ export default function App() {
   return (
     <div style={{ background: C.arena, minHeight: '100vh' }}>
 
+      {/* ── Cinta ── */}
+      <div style={{ background: C.rojo, overflow: 'hidden', padding: '8px 0' }} aria-hidden>
+        <div className="ticker-track">
+          {[...Array(2)].map((_, i) => (
+            <span key={i} style={{ fontSize: 13, letterSpacing: '0.06em', color: '#fff', fontFamily: SANS, fontWeight: 500, paddingRight: '3em', whiteSpace: 'nowrap' }}>
+              Ser vos, eso es revolución ⚡ Euphoria · Medellín ⚡ Envíos a toda Colombia ⚡ Ser vos, eso es revolución ⚡ Euphoria · Medellín ⚡ Envíos a toda Colombia ⚡&nbsp;
+            </span>
+          ))}
+        </div>
+      </div>
+
       {/* ── Nav ── */}
-      <nav style={{ background: 'rgba(255,255,255,0.94)', backdropFilter: 'blur(10px)', borderBottom: `1px solid ${C.linea}` }} className="sticky top-0 z-40">
+      <nav style={{ background: C.tinta, borderBottom: '1px solid #2A2724' }} className="sticky top-0 z-40">
         <div style={{ maxWidth: 1120 }} className="mx-auto px-5 md:px-16 h-16 flex items-center justify-between">
-          <a href="#" style={{ textDecoration: 'none' }}><Logo /></a>
+          <a href="#" style={{ textDecoration: 'none' }}><Logo dark /></a>
           <div className="flex items-center gap-2">
-            <a href="#catalogo" className="hidden sm:block hover:bg-[#F0ECEC] transition-colors"
-              style={{ fontSize: 14, color: C.suave, fontFamily: SANS, fontWeight: 500, textDecoration: 'none', padding: '9px 16px', borderRadius: 999 }}>
+            <a href="#catalogo" className="hidden sm:block hover:bg-[#2A2724] transition-colors"
+              style={{ fontSize: 14, color: '#C9BFB2', fontFamily: SANS, fontWeight: 500, textDecoration: 'none', padding: '9px 16px', borderRadius: 999 }}>
               Catálogo
             </a>
             <button
               onClick={() => setPanel('carrito')}
-              className="flex items-center gap-2 hover:bg-[#4A0B16] transition-colors"
+              className="flex items-center gap-2 hover:bg-[#a51e19] transition-colors"
               style={{ background: C.rojo, color: '#fff', fontSize: 14, fontWeight: 600, fontFamily: SANS, padding: '8px 8px 8px 16px', border: 'none', borderRadius: 999, cursor: 'pointer' }}
             >
               Bolsa
@@ -562,24 +573,24 @@ export default function App() {
       </nav>
 
       {/* ── Portada ── */}
-      <section style={{ background: '#fff' }}>
-        <div style={{ maxWidth: 1120 }} className="mx-auto px-5 md:px-16 pt-14 pb-12 md:pt-24 md:pb-20 flex flex-col gap-7">
-          <span className="self-start" style={{ background: C.tinte, color: C.rojo, fontSize: 13, fontWeight: 600, padding: '6px 14px', borderRadius: 999 }}>
-            Accesorios en rodio · Medellín
-          </span>
-          <h1 style={{ ...TIT, fontWeight: 900, fontSize: 'clamp(48px, 9vw, 112px)', lineHeight: 0.92, letterSpacing: '-0.045em', margin: 0, color: C.rojo }}>
-            Ser vos,<br />eso es revolución<span style={{ color: C.oro }}>.</span>
-          </h1>
-          <p style={{ fontSize: 18, color: C.gris, margin: 0, maxWidth: '34ch', lineHeight: 1.5 }}>
-            Aretes, collares, pinzas y lanyards para sentirte tú. Envíos a toda Colombia.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <a href="#catalogo" className="hover:bg-[#4A0B16] transition-colors"
-              style={{ background: C.rojo, color: '#fff', fontSize: 15, fontWeight: 600, padding: '14px 26px', borderRadius: 999, textDecoration: 'none', fontFamily: SANS }}>
+      <section style={{ background: C.tinta, color: '#F4EFE7' }}>
+        <div style={{ maxWidth: 1120 }} className="mx-auto px-5 md:px-16 py-20 md:py-32 grid md:grid-cols-[1fr_auto] gap-10 items-end">
+          <div className="flex flex-col gap-7">
+            <Bolt w={40} h={66} />
+            <h1 style={{ ...TIT, fontWeight: 900, fontSize: 'clamp(50px, 8.5vw, 104px)', lineHeight: 0.92, letterSpacing: '-0.045em', margin: 0 }}>
+              Ser vos,<br />eso es <span style={{ color: C.rojo }}>revolución.</span>
+            </h1>
+            <p style={{ fontSize: 18, color: '#C9BFB2', margin: 0, maxWidth: '34ch', lineHeight: 1.5 }}>
+              Aretes, collares, pinzas y lanyards en rodio. Hechos en Medellín, enviados a toda Colombia.
+            </p>
+          </div>
+          <div className="flex flex-wrap md:flex-col gap-3 md:items-end">
+            <a href="#catalogo" className="hover:bg-[#a51e19] transition-colors"
+              style={{ background: C.rojo, color: '#fff', fontSize: 15, fontWeight: 600, padding: '14px 28px', borderRadius: 999, textDecoration: 'none', fontFamily: SANS }}>
               Ver catálogo
             </a>
-            <a href={contacto} target="_blank" rel="noopener noreferrer" className="hover:bg-[#F0ECEC] transition-colors"
-              style={{ border: `1px solid ${C.borde}`, color: C.tinta, fontSize: 15, fontWeight: 600, padding: '13px 24px', borderRadius: 999, textDecoration: 'none', fontFamily: SANS }}>
+            <a href={contacto} target="_blank" rel="noopener noreferrer" className="hover:bg-[#2A2724] transition-colors"
+              style={{ border: '1px solid #3A3530', color: '#F4EFE7', fontSize: 15, fontWeight: 600, padding: '13px 26px', borderRadius: 999, textDecoration: 'none', fontFamily: SANS }}>
               Escríbenos
             </a>
           </div>
@@ -588,7 +599,7 @@ export default function App() {
 
       {/* ── Catálogo ── */}
       <section id="catalogo" style={{ background: '#fff', scrollMarginTop: 64 }}>
-        <div style={{ maxWidth: 1120 }} className="mx-auto px-5 md:px-16 pt-6 pb-20 md:pb-28">
+        <div style={{ maxWidth: 1120 }} className="mx-auto px-5 md:px-16 pt-14 md:pt-20 pb-20 md:pb-28">
 
           <div className="flex flex-col gap-2 mb-8">
             <h2 style={{ ...TIT, fontSize: 'clamp(30px, 4vw, 46px)', lineHeight: 1.05, margin: 0 }}>
@@ -729,7 +740,7 @@ export default function App() {
           <div className="mt-12 text-center">
             <p style={{ fontSize: 15, color: C.gris, fontFamily: SANS, fontWeight: 400, margin: 0 }}>
               ¿No encontraste lo que buscabas?{' '}
-              <a href={contacto} target="_blank" rel="noopener noreferrer" style={{ color: C.rojo, textDecoration: 'none', borderBottom: '1px solid rgba(106,17,32,0.35)' }}>
+              <a href={contacto} target="_blank" rel="noopener noreferrer" style={{ color: C.rojo, textDecoration: 'none', borderBottom: '1px solid rgba(196,36,30,0.35)' }}>
                 Escríbenos y te ayudamos.
               </a>
             </p>
@@ -739,8 +750,8 @@ export default function App() {
 
       {/* ── Frase de marca ── */}
       <section className="px-4 md:px-8">
-        <div style={{ maxWidth: 1180, background: C.rojo, color: '#fff', borderRadius: 32 }} className="mx-auto px-7 md:px-16 py-16 md:py-24 flex flex-col gap-6">
-          <Bolt w={26} h={44} color={C.oro} />
+        <div style={{ maxWidth: 1180, background: C.tinta, color: '#F4EFE7', borderRadius: 32 }} className="mx-auto px-7 md:px-16 py-16 md:py-24 flex flex-col gap-6">
+          <Bolt w={26} h={44} />
           <blockquote style={{ ...TIT, fontWeight: 900, fontSize: 'clamp(34px, 5.5vw, 64px)', lineHeight: 1, letterSpacing: '-0.04em', margin: 0, maxWidth: '18ch' }}>
             Póntelo porque quieres. No para que te lo noten. Para sentirte tú.
           </blockquote>
@@ -779,11 +790,11 @@ export default function App() {
           <div className="flex flex-col gap-2">
             <span style={{ fontSize: 13, fontWeight: 700, color: C.tinta }}>Contacto</span>
             {whatsapp && (
-              <a href={contacto} target="_blank" rel="noopener noreferrer" className="hover:text-[#6A1120] transition-colors" style={{ fontSize: 15, color: C.gris, textDecoration: 'none' }}>
+              <a href={contacto} target="_blank" rel="noopener noreferrer" className="hover:text-[#C4241E] transition-colors" style={{ fontSize: 15, color: C.gris, textDecoration: 'none' }}>
                 WhatsApp
               </a>
             )}
-            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="hover:text-[#6A1120] transition-colors" style={{ fontSize: 15, color: C.gris, textDecoration: 'none' }}>
+            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="hover:text-[#C4241E] transition-colors" style={{ fontSize: 15, color: C.gris, textDecoration: 'none' }}>
               Instagram · @euphoriaby.dz
             </a>
           </div>
@@ -792,7 +803,7 @@ export default function App() {
           <p style={{ fontSize: 13, color: C.grisClaro, margin: 0 }}>
             © {new Date().getFullYear()} Euphoria · Medellín, Colombia
             {' · '}
-            <button onClick={() => setVerPolitica(true)} className="hover:text-[#6A1120] transition-colors"
+            <button onClick={() => setVerPolitica(true)} className="hover:text-[#C4241E] transition-colors"
               style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'inherit', font: 'inherit', textDecoration: 'underline' }}>
               Política de tratamiento de datos
             </button>
@@ -1001,7 +1012,7 @@ export default function App() {
                   Recibimos tu pedido por {pesos(resultado.total)}. Te contactaremos muy pronto para confirmar el pago y el envío.
                 </p>
                 {whatsapp && (
-                  <a href={waUrl(whatsapp, resultado.mensaje || `Hola Euphoria ⚡ hice el pedido ${resultado.numero}`)} target="_blank" rel="noopener noreferrer" className="hover:bg-[#4A0B16] transition-colors"
+                  <a href={waUrl(whatsapp, resultado.mensaje || `Hola Euphoria ⚡ hice el pedido ${resultado.numero}`)} target="_blank" rel="noopener noreferrer" className="hover:bg-[#a51e19] transition-colors"
                     style={{ background: C.rojo, color: '#fff', fontSize: 15, fontWeight: 600, padding: '14px 24px', borderRadius: 999, textDecoration: 'none', fontFamily: SANS }}>
                     Enviar pedido por WhatsApp
                   </a>
