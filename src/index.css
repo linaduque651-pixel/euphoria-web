@@ -5,9 +5,9 @@ html {
 }
 
 body {
-  background-color: #EDE5D8;
+  background-color: #FFFFFF;
   color: #14120F;
-  font-family: 'Jost', sans-serif;
+  font-family: 'Urbanist', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -38,7 +38,7 @@ body {
   transition: transform 0.5s ease;
 }
 
-/* Cormorant trae números antiguos por defecto: se usan números alineados para precios */
+/* Números alineados para precios */
 body, button, input, select, textarea {
   font-variant-numeric: lining-nums;
 }

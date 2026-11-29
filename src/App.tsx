@@ -72,12 +72,15 @@ const DEPARTAMENTOS = [
 ]
 
 const POR_PAGINA = 24
-const SERIF = "'Cormorant Garamond', serif"
-const SANS = "'Jost', sans-serif"
+const SANS = "'Urbanist', sans-serif"
+// Estilo "Suave vino" (el mismo de la app de facturación y la factura):
+// vinotinto, fondo blanco, letra Urbanist (sustituto gratuito de Gilroy), formas de píldora.
 const C = {
-  tinta: '#14120F', crema: '#F4EFE7', arena: '#EDE5D8', borde: '#DED4C4', papel: '#FBF8F2',
-  rojo: '#C4241E', rojoOsc: '#a51e19', oro: '#E8B923', gris: '#8A8175', grisClaro: '#A2988A',
+  tinta: '#14120F', crema: '#FFFFFF', arena: '#FAF8F8', borde: '#ECE6E6', papel: '#FFFFFF',
+  rojo: '#6A1120', rojoOsc: '#4A0B16', oro: '#C89A2E', gris: '#7b6a60', grisClaro: '#A89C90',
+  tinte: '#F3E4E6', linea: '#F0ECEC', suave: '#5b4a42',
 }
+const TIT = { fontFamily: "'Urbanist', sans-serif", fontWeight: 800, letterSpacing: '-0.025em' } as const
 
 const pesos = (n: number) => '$' + Math.round(n).toLocaleString('es-CO')
 
@@ -148,19 +151,19 @@ function IconoWhatsApp({ size = 28 }: { size?: number }) {
 }
 
 function PoliticaDatos({ onCerrar, whatsapp }: { onCerrar: () => void; whatsapp: string }) {
-  const h = { fontFamily: SERIF, fontWeight: 600, fontSize: 20, margin: '22px 0 6px' } as const
-  const p = { fontSize: 14, color: C.tinta, fontWeight: 300, lineHeight: 1.65, margin: '0 0 8px' } as const
+  const h = { ...TIT, fontSize: 20, margin: '22px 0 6px' } as const
+  const p = { fontSize: 14, color: C.tinta, fontWeight: 400, lineHeight: 1.65, margin: '0 0 8px' } as const
   return (
     <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center" style={{ background: 'rgba(20,18,15,0.7)' }} onClick={onCerrar}>
       <div
         role="dialog" aria-modal="true" aria-label="Política de tratamiento de datos personales"
-        className="w-full sm:max-w-2xl max-h-[90vh] overflow-y-auto"
+        className="w-full sm:max-w-2xl max-h-[90vh] overflow-y-auto rounded-t-[24px] sm:rounded-[24px]"
         style={{ background: C.papel }}
         onClick={e => e.stopPropagation()}
       >
-        <header className="flex items-center justify-between px-6 h-16 sticky top-0" style={{ background: C.tinta, color: C.crema }}>
-          <span style={{ fontFamily: SERIF, fontSize: 20 }}>Política de tratamiento de datos</span>
-          <button onClick={onCerrar} aria-label="Cerrar" style={{ background: 'none', border: 'none', color: C.crema, fontSize: 24, cursor: 'pointer' }}>×</button>
+        <header className="flex items-center justify-between px-6 h-16 sticky top-0" style={{ background: '#fff', color: C.rojo, borderBottom: `1px solid ${C.linea}` }}>
+          <span style={{ ...TIT, fontSize: 20 }}>Política de tratamiento de datos</span>
+          <button onClick={onCerrar} aria-label="Cerrar" style={{ background: C.linea, border: 'none', color: C.tinta, width: 34, height: 34, borderRadius: 999, fontSize: 20, cursor: 'pointer' }}>×</button>
         </header>
         <div className="px-6 pb-8 pt-2">
           <p style={{ ...p, color: C.gris, marginTop: 14 }}>Versión {POLITICA_VERSION} · Ley 1581 de 2012 y Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015)</p>
@@ -192,7 +195,7 @@ function PoliticaDatos({ onCerrar, whatsapp }: { onCerrar: () => void; whatsapp:
           <h4 style={h}>9. Cambios a esta política</h4>
           <p style={p}>Si la actualizamos, publicaremos la nueva versión en esta página con su fecha.</p>
 
-          <div className="mt-6"><Boton claro onClick={onCerrar}>CERRAR</Boton></div>
+          <div className="mt-6"><Boton claro onClick={onCerrar}>Cerrar</Boton></div>
         </div>
       </div>
     </div>
@@ -205,21 +208,18 @@ function Bolt({ w = 14, h = 24, color = C.rojo }: { w?: number; h?: number; colo
 
 function Logo({ dark = false }: { dark?: boolean }) {
   return (
-    <div className="flex items-center gap-3">
-      <Bolt w={11} h={18} color={dark ? C.oro : C.rojo} />
-      <span
-        className="uppercase tracking-[0.05em] text-[24px] leading-none"
-        style={{ fontFamily: SERIF, fontWeight: 600, color: dark ? C.crema : C.tinta }}
-      >
+    <div className="flex items-center gap-2">
+      <Bolt w={10} h={17} color={C.oro} />
+      <span style={{ ...TIT, fontWeight: 900, fontSize: 26, lineHeight: 1, letterSpacing: '-0.04em', color: dark ? C.crema : C.rojo }}>
         Euphoria
       </span>
     </div>
   )
 }
 
-function Etiqueta({ children, color = C.grisClaro }: { children: ReactNode; color?: string }) {
+function Etiqueta({ children, color = C.rojo }: { children: ReactNode; color?: string }) {
   return (
-    <span style={{ fontSize: 10, letterSpacing: '0.36em', color, fontFamily: SANS, fontWeight: 300 }}>
+    <span style={{ fontSize: 13, color, fontFamily: SANS, fontWeight: 600 }}>
       {children}
     </span>
   )
@@ -228,9 +228,9 @@ function Etiqueta({ children, color = C.grisClaro }: { children: ReactNode; colo
 function SinFoto({ nombre }: { nombre: string }) {
   return (
     <div className="w-full h-full flex flex-col items-center justify-center gap-4" style={{ background: C.arena }}>
-      <Bolt w={26} h={43} color="#D9CDB9" />
-      <span style={{ fontSize: 9, letterSpacing: '0.34em', color: C.grisClaro, fontFamily: SANS, textAlign: 'center', padding: '0 16px' }}>
-        {nombre.toUpperCase()}
+      <Bolt w={26} h={43} color="#E6DCDC" />
+      <span style={{ fontSize: 12, color: C.grisClaro, fontFamily: SANS, textAlign: 'center', padding: '0 16px' }}>
+        {nombre}
       </span>
     </div>
   )
@@ -255,7 +255,7 @@ function Galeria({ p, grande = false, prioridad = false }: { p: Producto; grande
       aria-label={d < 0 ? 'Foto anterior' : 'Foto siguiente'}
       onClick={e => { e.stopPropagation(); ir(d) }}
       className={`absolute top-1/2 -translate-y-1/2 ${d < 0 ? 'left-2' : 'right-2'} ${grande ? '' : 'opacity-0 group-hover:opacity-100'} transition-opacity`}
-      style={{ width: 32, height: 32, background: 'rgba(244,239,231,0.9)', color: C.tinta, border: 'none', cursor: 'pointer', fontSize: 16 }}
+      style={{ width: 34, height: 34, borderRadius: 999, background: 'rgba(255,255,255,0.92)', color: C.rojo, border: 'none', cursor: 'pointer', fontSize: 18, fontWeight: 700 }}
     >
       {d < 0 ? '‹' : '›'}
     </button>
@@ -302,8 +302,8 @@ function Galeria({ p, grande = false, prioridad = false }: { p: Producto; grande
                 key={k}
                 onClick={e => { e.stopPropagation(); if (k !== i) { setCargada(false); setI(k) } }}
                 style={{
-                  width: k === i ? 16 : 6, height: 6, cursor: 'pointer', transition: 'all .25s',
-                  background: k === i ? C.crema : 'rgba(244,239,231,0.55)',
+                  width: k === i ? 16 : 6, height: 6, borderRadius: 999, cursor: 'pointer', transition: 'all .25s',
+                  background: k === i ? C.crema : 'rgba(255,255,255,0.55)',
                 }}
               />
             ))}
@@ -322,13 +322,13 @@ function Boton({ children, onClick, disabled = false, claro = false, full = fals
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`transition-colors duration-200 ${full ? 'w-full' : ''} ${disabled ? '' : claro ? 'hover:bg-[#14120F] hover:text-[#F4EFE7]' : 'hover:bg-[#a51e19]'}`}
+      className={`transition-colors duration-200 ${full ? 'w-full' : ''} ${disabled ? '' : claro ? 'hover:bg-[#F3E4E6]' : 'hover:bg-[#4A0B16]'}`}
       style={{
-        background: disabled ? '#CFC5B5' : claro ? 'transparent' : C.rojo,
+        background: disabled ? '#E3D9D9' : claro ? '#fff' : C.rojo,
         color: claro ? C.tinta : C.crema,
-        border: claro ? `1px solid ${C.tinta}` : 'none',
-        fontSize: 10, letterSpacing: '0.28em', padding: '12px 18px',
-        fontFamily: SANS, fontWeight: 400, cursor: disabled ? 'not-allowed' : 'pointer',
+        border: claro ? `1px solid ${C.borde}` : 'none', borderRadius: 999,
+        fontSize: 14, padding: '11px 20px',
+        fontFamily: SANS, fontWeight: 600, cursor: disabled ? 'not-allowed' : 'pointer',
       }}
     >
       {children}
@@ -343,8 +343,8 @@ function Colores({ variantes, actual, onElegir, grande = false }: {
   if (variantes.length < 2) return null
   return (
     <div className="flex flex-col gap-2">
-      <span style={{ fontSize: 9, letterSpacing: '0.28em', color: C.grisClaro, fontFamily: SANS }}>
-        COLOR · <span style={{ color: C.tinta }}>{(actual.color || '').toUpperCase()}</span>
+      <span style={{ fontSize: 12, color: C.grisClaro, fontFamily: SANS }}>
+        Color · <span style={{ color: C.tinta }}>{(actual.color || '')}</span>
       </span>
       <div className="flex flex-wrap gap-1.5">
         {variantes.map(v => {
@@ -356,10 +356,10 @@ function Colores({ variantes, actual, onElegir, grande = false }: {
               aria-pressed={activo}
               title={v.disponible ? v.color : `${v.color} · agotado`}
               style={{
-                fontSize: grande ? 11 : 10, letterSpacing: '0.08em', fontFamily: SANS, fontWeight: 400,
-                padding: grande ? '7px 12px' : '5px 9px', cursor: 'pointer', transition: 'all .2s',
-                border: `1px solid ${activo ? C.tinta : C.borde}`,
-                background: activo ? C.tinta : 'transparent',
+                fontSize: grande ? 11 : 10, fontFamily: SANS, fontWeight: 400,
+                padding: grande ? '7px 14px' : '5px 11px', cursor: 'pointer', transition: 'all .2s', borderRadius: 999,
+                border: `1px solid ${activo ? C.rojo : C.borde}`,
+                background: activo ? C.rojo : 'transparent',
                 color: activo ? C.crema : v.disponible ? C.tinta : C.grisClaro,
                 textDecoration: v.disponible ? 'none' : 'line-through',
               }}
@@ -381,7 +381,7 @@ export default function App() {
   const [coleccion, setColeccion] = useState('Todas')
   const [categoria, setCategoria] = useState('Todas')
   const [elegido, setElegido] = useState<Record<string, string>>({}) // código base → variante elegida
-  const [soloDisponibles, setSoloDisponibles] = useState(false)
+  const soloDisponibles = false // la tienda ya solo muestra lo disponible
   const [busqueda, setBusqueda] = useState('')
   const [pagina, setPagina] = useState(1)
   const [detalle, setDetalle] = useState<Producto | null>(null)
@@ -538,33 +538,22 @@ export default function App() {
   return (
     <div style={{ background: C.arena, minHeight: '100vh' }}>
 
-      {/* ── Ticker ── */}
-      <div style={{ background: C.rojo, overflow: 'hidden', padding: '9px 0' }} aria-hidden>
-        <div className="ticker-track">
-          {[...Array(2)].map((_, i) => (
-            <span key={i} style={{ fontSize: 10, letterSpacing: '0.48em', color: C.crema, fontFamily: SANS, fontWeight: 300, paddingRight: '4em' }}>
-              SER VOS, ESO ES REVOLUCIÓN ⚡ EUPHORIA · MEDELLÍN ⚡ ENVÍOS A TODA COLOMBIA ⚡ SER VOS, ESO ES REVOLUCIÓN ⚡ EUPHORIA · MEDELLÍN ⚡ ENVÍOS A TODA COLOMBIA ⚡&nbsp;
-            </span>
-          ))}
-        </div>
-      </div>
-
       {/* ── Nav ── */}
-      <nav style={{ background: C.tinta, borderBottom: '1px solid #2A2724' }} className="sticky top-0 z-40">
-        <div style={{ maxWidth: 1120 }} className="mx-auto px-6 md:px-16 h-14 flex items-center justify-between">
-          <Logo dark />
-          <div className="flex items-center gap-5">
-            <a href="#catalogo" className="hover:text-[#F4EFE7] transition-colors hidden sm:block"
-              style={{ fontSize: 11, letterSpacing: '0.3em', color: C.grisClaro, fontFamily: SANS, fontWeight: 300, textDecoration: 'none' }}>
-              CATÁLOGO
+      <nav style={{ background: 'rgba(255,255,255,0.94)', backdropFilter: 'blur(10px)', borderBottom: `1px solid ${C.linea}` }} className="sticky top-0 z-40">
+        <div style={{ maxWidth: 1120 }} className="mx-auto px-5 md:px-16 h-16 flex items-center justify-between">
+          <a href="#" style={{ textDecoration: 'none' }}><Logo /></a>
+          <div className="flex items-center gap-2">
+            <a href="#catalogo" className="hidden sm:block hover:bg-[#F0ECEC] transition-colors"
+              style={{ fontSize: 14, color: C.suave, fontFamily: SANS, fontWeight: 500, textDecoration: 'none', padding: '9px 16px', borderRadius: 999 }}>
+              Catálogo
             </a>
             <button
               onClick={() => setPanel('carrito')}
-              className="flex items-center gap-2 hover:bg-[#a51e19] transition-colors"
-              style={{ background: C.rojo, color: C.crema, fontSize: 11, letterSpacing: '0.26em', fontFamily: SANS, padding: '8px 16px', border: 'none', cursor: 'pointer' }}
+              className="flex items-center gap-2 hover:bg-[#4A0B16] transition-colors"
+              style={{ background: C.rojo, color: '#fff', fontSize: 14, fontWeight: 600, fontFamily: SANS, padding: '8px 8px 8px 16px', border: 'none', borderRadius: 999, cursor: 'pointer' }}
             >
-              BOLSA
-              <span style={{ background: C.crema, color: C.rojo, minWidth: 20, height: 20, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, letterSpacing: 0, fontWeight: 500 }}>
+              Bolsa
+              <span style={{ background: '#fff', color: C.rojo, minWidth: 24, height: 24, borderRadius: 999, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700 }}>
                 {unidades}
               </span>
             </button>
@@ -572,45 +561,42 @@ export default function App() {
         </div>
       </nav>
 
-      {/* ── Hero ── */}
-      <section style={{ background: C.tinta, color: C.crema }}>
-        <div style={{ maxWidth: 1120 }} className="mx-auto px-6 md:px-16 py-24 md:py-36 grid md:grid-cols-[1fr_auto] gap-12 items-end">
-          <div className="flex flex-col gap-7">
-            <Bolt w={40} h={66} />
-            <h1 style={{ fontFamily: SERIF, fontWeight: 500, fontSize: 'clamp(52px, 8vw, 96px)', lineHeight: 0.92, letterSpacing: '0.03em', textTransform: 'uppercase', margin: 0 }}>
-              Ser vos,<br />eso es<br />revolución.
-            </h1>
-            <div className="flex items-center gap-5">
-              <div style={{ width: 60, height: 1, background: '#5C544A' }} />
-              <span style={{ fontSize: 11, letterSpacing: '0.42em', color: '#C0B6A8', fontFamily: SANS, fontWeight: 300 }}>
-                EUPHORIA · ACCESORIOS · MEDELLÍN
-              </span>
-            </div>
-          </div>
-          <div className="flex flex-col gap-5 md:text-right">
-            <p style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 22, lineHeight: 1.35, maxWidth: '14ch', margin: 0, color: '#C0B6A8' }}>
-              Medellín · Envíos a toda Colombia.
-            </p>
-            <a href="#catalogo" className="md:self-end hover:bg-[#C4241E] hover:text-[#F4EFE7] transition-colors duration-300"
-              style={{ display: 'inline-block', border: `1px solid ${C.rojo}`, color: C.rojo, fontSize: 11, letterSpacing: '0.3em', padding: '14px 28px', textDecoration: 'none', fontFamily: SANS, alignSelf: 'flex-start' }}>
-              VER CATÁLOGO
+      {/* ── Portada ── */}
+      <section style={{ background: '#fff' }}>
+        <div style={{ maxWidth: 1120 }} className="mx-auto px-5 md:px-16 pt-14 pb-12 md:pt-24 md:pb-20 flex flex-col gap-7">
+          <span className="self-start" style={{ background: C.tinte, color: C.rojo, fontSize: 13, fontWeight: 600, padding: '6px 14px', borderRadius: 999 }}>
+            Accesorios en rodio · Medellín
+          </span>
+          <h1 style={{ ...TIT, fontWeight: 900, fontSize: 'clamp(48px, 9vw, 112px)', lineHeight: 0.92, letterSpacing: '-0.045em', margin: 0, color: C.rojo }}>
+            Ser vos,<br />eso es revolución<span style={{ color: C.oro }}>.</span>
+          </h1>
+          <p style={{ fontSize: 18, color: C.gris, margin: 0, maxWidth: '34ch', lineHeight: 1.5 }}>
+            Aretes, collares, pinzas y lanyards para sentirte tú. Envíos a toda Colombia.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <a href="#catalogo" className="hover:bg-[#4A0B16] transition-colors"
+              style={{ background: C.rojo, color: '#fff', fontSize: 15, fontWeight: 600, padding: '14px 26px', borderRadius: 999, textDecoration: 'none', fontFamily: SANS }}>
+              Ver catálogo
+            </a>
+            <a href={contacto} target="_blank" rel="noopener noreferrer" className="hover:bg-[#F0ECEC] transition-colors"
+              style={{ border: `1px solid ${C.borde}`, color: C.tinta, fontSize: 15, fontWeight: 600, padding: '13px 24px', borderRadius: 999, textDecoration: 'none', fontFamily: SANS }}>
+              Escríbenos
             </a>
           </div>
         </div>
       </section>
 
       {/* ── Catálogo ── */}
-      <section id="catalogo" style={{ background: C.crema }}>
-        <div style={{ maxWidth: 1120 }} className="mx-auto px-6 md:px-16 py-20 md:py-28">
+      <section id="catalogo" style={{ background: '#fff', scrollMarginTop: 64 }}>
+        <div style={{ maxWidth: 1120 }} className="mx-auto px-5 md:px-16 pt-6 pb-20 md:pb-28">
 
-          <div className="flex flex-col gap-3 mb-10">
-            <Etiqueta>01 · CATÁLOGO</Etiqueta>
-            <h2 style={{ fontFamily: SERIF, fontWeight: 500, fontSize: 'clamp(32px, 4vw, 52px)', lineHeight: 1.05, margin: 0 }}>
+          <div className="flex flex-col gap-2 mb-8">
+            <h2 style={{ ...TIT, fontSize: 'clamp(30px, 4vw, 46px)', lineHeight: 1.05, margin: 0 }}>
               Nuestras piezas
             </h2>
             {catalogo && (
-              <p style={{ fontSize: 13, color: C.gris, margin: 0, fontWeight: 300 }}>
-                {disponibles} piezas disponibles · {catalogo.colecciones.length} colecciones
+              <p style={{ fontSize: 13, color: C.gris, margin: 0, fontWeight: 400 }}>
+                {disponibles} piezas disponibles
               </p>
             )}
           </div>
@@ -624,13 +610,13 @@ export default function App() {
                     onClick={() => setColeccion(c)}
                     className="flex-none"
                     style={{
-                      fontSize: 10, letterSpacing: '0.26em', padding: '9px 16px', fontFamily: SANS,
-                      border: `1px solid ${coleccion === c ? C.tinta : C.borde}`,
-                      background: coleccion === c ? C.tinta : 'transparent',
-                      color: coleccion === c ? C.crema : C.gris, cursor: 'pointer', transition: 'all .2s',
+                      fontSize: 14, fontWeight: coleccion === c ? 600 : 500, padding: '9px 18px', fontFamily: SANS, borderRadius: 999,
+                      border: 'none',
+                      background: coleccion === c ? C.rojo : C.linea,
+                      color: coleccion === c ? '#fff' : C.suave, cursor: 'pointer', transition: 'all .2s',
                     }}
                   >
-                    {c.toUpperCase()}
+                    {c}
                   </button>
                 ))}
               </div>
@@ -642,13 +628,13 @@ export default function App() {
                       onClick={() => setCategoria(c)}
                       className="flex-none"
                       style={{
-                        fontSize: 10, letterSpacing: '0.2em', padding: '7px 13px', fontFamily: SANS,
-                        border: 'none', borderBottom: `1px solid ${categoria === c ? C.rojo : 'transparent'}`,
+                        fontSize: 14, fontWeight: categoria === c ? 700 : 500, padding: '6px 12px', fontFamily: SANS,
+                        border: 'none', borderBottom: `2px solid ${categoria === c ? C.rojo : 'transparent'}`,
                         background: 'transparent',
                         color: categoria === c ? C.rojo : C.gris, cursor: 'pointer', transition: 'all .2s',
                       }}
                     >
-                      {c === 'Todas' ? 'TODO TIPO DE PIEZA' : c.toUpperCase()}
+                      {c === 'Todas' ? 'Todo' : c}
                     </button>
                   ))}
                 </div>
@@ -659,27 +645,23 @@ export default function App() {
                   onChange={e => setBusqueda(e.target.value)}
                   placeholder="Buscar: aretes, perlas, corazón…"
                   aria-label="Buscar en el catálogo"
-                  style={{ flex: '1 1 240px', maxWidth: 380, background: 'transparent', border: 'none', borderBottom: `1px solid ${C.borde}`, padding: '8px 2px', fontSize: 14, fontFamily: SANS, fontWeight: 300, outline: 'none', color: C.tinta }}
+                  style={{ flex: '1 1 240px', maxWidth: 380, background: C.arena, border: `1px solid ${C.linea}`, borderRadius: 999, padding: '11px 18px', fontSize: 15, fontFamily: SANS, fontWeight: 400, outline: 'none', color: C.tinta }}
                 />
-                <label className="flex items-center gap-2 cursor-pointer" style={{ fontSize: 10, letterSpacing: '0.24em', color: C.gris }}>
-                  <input type="checkbox" checked={soloDisponibles} onChange={e => setSoloDisponibles(e.target.checked)} style={{ accentColor: C.rojo }} />
-                  SOLO DISPONIBLES
-                </label>
               </div>
             </div>
           )}
 
           {error && (
             <div className="flex flex-col items-start gap-4 py-10">
-              <p style={{ fontFamily: SERIF, fontSize: 22, margin: 0 }}>{error}</p>
-              <Boton claro onClick={cargar}>INTENTAR DE NUEVO</Boton>
+              <p style={{ ...TIT, fontSize: 22, margin: 0 }}>{error}</p>
+              <Boton claro onClick={cargar}>Intentar de nuevo</Boton>
             </div>
           )}
 
           {!catalogo && !error && (
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-5">
               {[...Array(6)].map((_, i) => (
-                <div key={i} className="animate-pulse" style={{ border: `1px solid ${C.borde}`, background: C.papel }}>
+                <div key={i} className="animate-pulse overflow-hidden" style={{ border: `1px solid ${C.borde}`, background: C.papel, borderRadius: 22 }}>
                   <div style={{ aspectRatio: '3/4', background: C.arena }} />
                   <div className="p-5 flex flex-col gap-3">
                     <div style={{ height: 14, width: '60%', background: C.arena }} />
@@ -693,43 +675,43 @@ export default function App() {
           {catalogo && (
             <>
               {filtrados.length === 0 && (
-                <p style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 22, color: C.gris }}>
+                <p style={{ ...TIT, fontSize: 22, color: C.gris }}>
                   No encontramos piezas con ese filtro.
                 </p>
               )}
               <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
                 {visibles.map((vs, idx) => { const p = varianteActual(vs); return (
-                  <article key={baseDe(p)} className="product-card flex flex-col" style={{ border: `1px solid ${C.borde}`, background: C.papel }}>
+                  <article key={baseDe(p)} className="product-card flex flex-col overflow-hidden" style={{ border: `1px solid ${C.borde}`, background: C.papel, borderRadius: 22 }}>
                     <div className="overflow-hidden relative cursor-pointer" style={{ background: C.arena, aspectRatio: '3/4' }} onClick={() => setDetalle(p)}>
                       <Galeria key={p.id} p={p} prioridad={idx < 3} />
                       {!p.disponible && (
-                        <div className="absolute top-3 right-3" style={{ background: C.tinta, color: C.crema, fontSize: 9, letterSpacing: '0.34em', padding: '6px 10px', fontFamily: SANS }}>
-                          AGOTADO
+                        <div className="absolute top-3 right-3" style={{ background: C.tinta, color: '#fff', fontSize: 12, fontWeight: 600, padding: '5px 11px', borderRadius: 999, fontFamily: SANS }}>
+                          Agotado
                         </div>
                       )}
                       {p.coleccion && (
-                        <div className="absolute top-3 left-3" style={{ fontSize: 9, letterSpacing: '0.24em', color: C.gris, background: 'rgba(244,239,231,0.9)', padding: '4px 8px', fontFamily: SANS }}>
-                          {p.coleccion.toUpperCase()}
+                        <div className="absolute top-3 left-3" style={{ fontSize: 12, fontWeight: 600, color: C.rojo, background: 'rgba(255,255,255,0.92)', padding: '4px 11px', borderRadius: 999, fontFamily: SANS }}>
+                          {p.coleccion}
                         </div>
                       )}
                     </div>
-                    <div className="flex flex-col gap-3 p-4 sm:p-5" style={{ borderTop: `1px solid ${C.borde}`, flex: 1 }}>
+                    <div className="flex flex-col gap-3 p-4 sm:p-5" style={{ flex: 1 }}>
                       <div className="flex flex-col gap-1 cursor-pointer" onClick={() => setDetalle(p)}>
-                        <h3 style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 22, margin: 0, letterSpacing: '0.02em', lineHeight: 1.2 }}>{p.nombre}</h3>
-                        {p.detalle && <p style={{ fontSize: 12, color: C.gris, margin: 0, letterSpacing: '0.04em', fontWeight: 300 }}>{p.detalle}</p>}
+                        <h3 style={{ ...TIT, fontWeight: 700, fontSize: 18, margin: 0, lineHeight: 1.2, letterSpacing: '-0.01em' }}>{p.nombre}</h3>
+                        {p.detalle && <p style={{ fontSize: 12, color: C.gris, margin: 0, fontWeight: 400 }}>{p.detalle}</p>}
                         {p.color && opciones(vs, p).length < 2 && (
-                          <p style={{ fontSize: 12, color: C.gris, margin: 0, letterSpacing: '0.04em', fontWeight: 300 }}>Color: {p.color}</p>
+                          <p style={{ fontSize: 12, color: C.gris, margin: 0, fontWeight: 400 }}>Color: {p.color}</p>
                         )}
                       </div>
                       <Colores variantes={opciones(vs, p)} actual={p} onElegir={elegir} />
                       <div className="flex items-center justify-between gap-2 mt-auto flex-wrap">
-                        <span style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 23, color: p.disponible ? C.tinta : C.grisClaro }}>{pesos(p.precio)}</span>
+                        <span style={{ ...TIT, fontSize: 20, color: p.disponible ? C.rojo : C.grisClaro }}>{pesos(p.precio)}</span>
                         {p.disponible ? (
                           <Boton onClick={() => agregar(p)} disabled={(carrito[p.id] || 0) >= p.maximo}>
-                            {(carrito[p.id] || 0) >= p.maximo ? 'EN TU BOLSA' : 'AGREGAR'}
+                            {(carrito[p.id] || 0) >= p.maximo ? 'En tu bolsa' : 'Agregar'}
                           </Boton>
                         ) : (
-                          <span style={{ fontSize: 10, letterSpacing: '0.28em', color: C.grisClaro, fontFamily: SANS }}>AGOTADO</span>
+                          <span style={{ fontSize: 13, color: C.grisClaro, fontFamily: SANS }}>Agotado</span>
                         )}
                       </div>
                     </div>
@@ -738,16 +720,16 @@ export default function App() {
               </div>
               {visibles.length < filtrados.length && (
                 <div className="mt-10 flex justify-center">
-                  <Boton claro onClick={() => setPagina(n => n + 1)}>VER MÁS PIEZAS ({filtrados.length - visibles.length})</Boton>
+                  <Boton claro onClick={() => setPagina(n => n + 1)}>Ver más piezas ({filtrados.length - visibles.length})</Boton>
                 </div>
               )}
             </>
           )}
 
           <div className="mt-12 text-center">
-            <p style={{ fontSize: 15, color: C.gris, fontFamily: SANS, fontWeight: 300, margin: 0 }}>
+            <p style={{ fontSize: 15, color: C.gris, fontFamily: SANS, fontWeight: 400, margin: 0 }}>
               ¿No encontraste lo que buscabas?{' '}
-              <a href={contacto} target="_blank" rel="noopener noreferrer" style={{ color: C.rojo, textDecoration: 'none', borderBottom: '1px solid rgba(196,36,30,0.35)' }}>
+              <a href={contacto} target="_blank" rel="noopener noreferrer" style={{ color: C.rojo, textDecoration: 'none', borderBottom: '1px solid rgba(106,17,32,0.35)' }}>
                 Escríbenos y te ayudamos.
               </a>
             </p>
@@ -755,83 +737,63 @@ export default function App() {
         </div>
       </section>
 
-      {/* ── Statement ── */}
-      <section style={{ background: C.tinta, color: C.crema }}>
-        <div style={{ maxWidth: 1120 }} className="mx-auto px-6 md:px-16 py-24 grid md:grid-cols-[1fr_auto] gap-12 items-center">
-          <div className="flex flex-col gap-8">
-            <Etiqueta color={C.oro}>EUPHORIA · ACCESORIOS</Etiqueta>
-            <blockquote style={{ fontFamily: SERIF, fontWeight: 500, fontSize: 'clamp(32px, 5vw, 56px)', lineHeight: 1.15, margin: 0, maxWidth: '22ch' }}>
-              Póntelo porque quieres.<br />No para que te lo noten.<br />Para sentirte tú.
-            </blockquote>
-          </div>
-          <Bolt w={56} h={92} />
+      {/* ── Frase de marca ── */}
+      <section className="px-4 md:px-8">
+        <div style={{ maxWidth: 1180, background: C.rojo, color: '#fff', borderRadius: 32 }} className="mx-auto px-7 md:px-16 py-16 md:py-24 flex flex-col gap-6">
+          <Bolt w={26} h={44} color={C.oro} />
+          <blockquote style={{ ...TIT, fontWeight: 900, fontSize: 'clamp(34px, 5.5vw, 64px)', lineHeight: 1, letterSpacing: '-0.04em', margin: 0, maxWidth: '18ch' }}>
+            Póntelo porque quieres. No para que te lo noten. Para sentirte tú.
+          </blockquote>
         </div>
       </section>
 
       {/* ── Cómo comprar ── */}
-      <section style={{ background: C.arena }}>
-        <div style={{ maxWidth: 1120 }} className="mx-auto px-6 md:px-16 py-20 md:py-28">
-          <div className="flex flex-col gap-3 mb-12">
-            <Etiqueta>02 · CÓMO COMPRAR</Etiqueta>
-            <h2 style={{ fontFamily: SERIF, fontWeight: 500, fontSize: 'clamp(28px, 4vw, 44px)', lineHeight: 1.1, margin: 0 }}>
-              Tu pieza, en tres pasos.
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <section style={{ background: '#fff' }}>
+        <div style={{ maxWidth: 1120 }} className="mx-auto px-5 md:px-16 py-20 md:py-24">
+          <h2 style={{ ...TIT, fontSize: 'clamp(28px, 4vw, 42px)', lineHeight: 1.1, margin: '0 0 32px' }}>
+            Tu pieza, en tres pasos.
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
-              ['Elige', 'Agrega a tu bolsa las piezas que te enamoren. Lo que ves disponible está en stock.'],
+              ['Elige', 'Agrega a tu bolsa las piezas que te enamoren. Todo lo que ves está disponible.'],
               ['Déjanos tus datos', 'Completa la dirección de envío. Tu pedido nos llega al instante con un número de seguimiento.'],
-              ['Confirmamos y enviamos', 'Te contactamos para confirmar el pago y el costo de envío, y despachamos a toda Colombia.'],
+              ['Confirmamos y enviamos', 'Te escribimos para confirmar el pago y el costo de envío, y despachamos a toda Colombia.'],
             ].map(([t, d], i) => (
-              <div key={t} className="flex flex-col gap-4 p-7" style={{ background: C.crema, border: `1px solid ${C.borde}` }}>
-                <span style={{ fontFamily: SERIF, fontSize: 34, color: C.rojo, lineHeight: 1 }}>0{i + 1}</span>
-                <p style={{ fontFamily: SERIF, fontSize: 22, margin: 0 }}>{t}</p>
-                <p style={{ fontSize: 14, color: C.gris, margin: 0, fontWeight: 300, lineHeight: 1.6 }}>{d}</p>
+              <div key={t} className="flex flex-col gap-3 p-7" style={{ background: C.arena, borderRadius: 24 }}>
+                <span style={{ width: 36, height: 36, borderRadius: 999, background: C.rojo, color: '#fff', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 16 }}>{i + 1}</span>
+                <p style={{ ...TIT, fontWeight: 700, fontSize: 20, margin: 0, letterSpacing: '-0.01em' }}>{t}</p>
+                <p style={{ fontSize: 15, color: C.gris, margin: 0, lineHeight: 1.6 }}>{d}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── CTA final ── */}
-      <section style={{ background: C.rojo, color: C.crema }}>
-        <div style={{ maxWidth: 1120 }} className="mx-auto px-6 md:px-16 py-16 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="flex flex-col gap-3">
-            <Etiqueta color="rgba(244,239,231,0.6)">¿LISTA PARA PEDIR?</Etiqueta>
-            <p style={{ fontFamily: SERIF, fontWeight: 500, fontSize: 'clamp(26px, 4vw, 40px)', margin: 0, lineHeight: 1.15 }}>
-              Tu próxima pieza<br />te está esperando.
-            </p>
-          </div>
-          <a href="#catalogo" className="flex items-center gap-3 flex-none hover:opacity-90 transition-opacity"
-            style={{ background: C.crema, color: C.tinta, fontSize: 11, letterSpacing: '0.3em', padding: '16px 32px', textDecoration: 'none', fontFamily: SANS, fontWeight: 500 }}>
-            <Bolt w={9} h={15} />
-            VER CATÁLOGO
-          </a>
-        </div>
-      </section>
-
       {/* ── Footer ── */}
-      <footer style={{ background: C.tinta, color: C.crema, borderTop: '1px solid #2A2724' }}>
-        <div style={{ maxWidth: 1120 }} className="mx-auto px-6 md:px-16 py-12 flex flex-col md:flex-row justify-between gap-8">
-          <Logo dark />
+      <footer style={{ background: C.arena, borderTop: `1px solid ${C.linea}` }}>
+        <div style={{ maxWidth: 1120 }} className="mx-auto px-5 md:px-16 py-12 flex flex-col md:flex-row justify-between gap-8">
           <div className="flex flex-col gap-3">
-            <span style={{ fontSize: 9, letterSpacing: '0.32em', color: '#5C544A', fontFamily: SANS }}>CONTACTO</span>
+            <Logo />
+            <p style={{ fontSize: 14, color: C.gris, margin: 0 }}>Ser vos, eso es revolución.</p>
+          </div>
+          <div className="flex flex-col gap-2">
+            <span style={{ fontSize: 13, fontWeight: 700, color: C.tinta }}>Contacto</span>
             {whatsapp && (
-              <a href={contacto} target="_blank" rel="noopener noreferrer" className="hover:text-[#F4EFE7] transition-colors" style={{ fontSize: 14, color: C.grisClaro, textDecoration: 'none', fontWeight: 300 }}>
+              <a href={contacto} target="_blank" rel="noopener noreferrer" className="hover:text-[#6A1120] transition-colors" style={{ fontSize: 15, color: C.gris, textDecoration: 'none' }}>
                 WhatsApp
               </a>
             )}
-            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="hover:text-[#F4EFE7] transition-colors" style={{ fontSize: 14, color: C.grisClaro, textDecoration: 'none', fontWeight: 300 }}>
-              @euphoriaby.dz · Instagram
+            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="hover:text-[#6A1120] transition-colors" style={{ fontSize: 15, color: C.gris, textDecoration: 'none' }}>
+              Instagram · @euphoriaby.dz
             </a>
           </div>
         </div>
-        <div style={{ borderTop: '1px solid #2A2724', maxWidth: 1120 }} className="mx-auto px-6 md:px-16 py-5">
-          <p style={{ fontSize: 11, color: '#5C544A', margin: 0, letterSpacing: '0.14em', fontWeight: 300 }}>
+        <div style={{ borderTop: `1px solid ${C.linea}`, maxWidth: 1120 }} className="mx-auto px-5 md:px-16 py-5">
+          <p style={{ fontSize: 13, color: C.grisClaro, margin: 0 }}>
             © {new Date().getFullYear()} Euphoria · Medellín, Colombia
             {' · '}
-            <button onClick={() => setVerPolitica(true)} className="hover:text-[#F4EFE7] transition-colors"
-              style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'inherit', font: 'inherit', letterSpacing: 'inherit', textDecoration: 'underline' }}>
+            <button onClick={() => setVerPolitica(true)} className="hover:text-[#6A1120] transition-colors"
+              style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'inherit', font: 'inherit', textDecoration: 'underline' }}>
               Política de tratamiento de datos
             </button>
           </p>
@@ -859,46 +821,46 @@ export default function App() {
         <button
           onClick={() => setPanel('carrito')}
           className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-4 shadow-xl"
-          style={{ background: C.tinta, color: C.crema, padding: '14px 22px', border: 'none', cursor: 'pointer', fontFamily: SANS, fontSize: 11, letterSpacing: '0.24em', whiteSpace: 'nowrap' }}
+          style={{ background: C.rojo, color: '#fff', padding: '14px 24px', border: 'none', borderRadius: 999, cursor: 'pointer', fontFamily: SANS, fontSize: 15, fontWeight: 600, whiteSpace: 'nowrap' }}
         >
           <Bolt w={8} h={13} color={C.oro} />
-          VER BOLSA · {unidades} · {pesos(total)}
+          Ver bolsa · {unidades} · {pesos(total)}
         </button>
       )}
 
       {/* ── Detalle de producto ── */}
       {detalle && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center" style={{ background: 'rgba(20,18,15,0.6)' }} onClick={() => setDetalle(null)}>
-          <div className="w-full sm:max-w-3xl max-h-[92vh] overflow-y-auto grid sm:grid-cols-2" style={{ background: C.papel }} onClick={e => e.stopPropagation()}>
+          <div className="w-full sm:max-w-3xl max-h-[92vh] overflow-y-auto grid sm:grid-cols-2 rounded-t-[24px] sm:rounded-[24px] overflow-hidden" style={{ background: C.papel }} onClick={e => e.stopPropagation()}>
             <div className="relative" style={{ aspectRatio: '3/4', background: C.arena }}>
               <Galeria key={detalle.id} p={detalle} grande />
             </div>
             <div className="p-7 flex flex-col gap-5">
               <div className="flex justify-between items-start gap-4">
-                <Etiqueta>{(detalle.coleccion || 'Euphoria').toUpperCase()}</Etiqueta>
+                <Etiqueta>{(detalle.coleccion || 'Euphoria')}</Etiqueta>
                 <button onClick={() => setDetalle(null)} aria-label="Cerrar" style={{ background: 'none', border: 'none', fontSize: 22, cursor: 'pointer', color: C.gris, lineHeight: 1 }}>×</button>
               </div>
-              <h3 style={{ fontFamily: SERIF, fontWeight: 500, fontSize: 32, margin: 0, lineHeight: 1.1 }}>{detalle.nombre}</h3>
-              {detalle.detalle && <p style={{ fontSize: 14, color: C.gris, margin: 0, fontWeight: 300 }}>{detalle.detalle}</p>}
+              <h3 style={{ ...TIT, fontSize: 32, margin: 0, lineHeight: 1.1 }}>{detalle.nombre}</h3>
+              {detalle.detalle && <p style={{ fontSize: 14, color: C.gris, margin: 0, fontWeight: 400 }}>{detalle.detalle}</p>}
               {detalle.color && variantesDe(detalle).length < 2 && (
-                <p style={{ fontSize: 14, color: C.gris, margin: 0, fontWeight: 300 }}>Color: {detalle.color}</p>
+                <p style={{ fontSize: 14, color: C.gris, margin: 0, fontWeight: 400 }}>Color: {detalle.color}</p>
               )}
               <Colores variantes={variantesDe(detalle)} actual={detalle} onElegir={v => { elegir(v); setDetalle(v) }} grande />
-              <span style={{ fontFamily: SERIF, fontSize: 28 }}>{pesos(detalle.precio)}</span>
+              <span style={{ ...TIT, fontSize: 28, color: C.rojo }}>{pesos(detalle.precio)}</span>
               {detalle.disponible ? (
                 <>
-                  <p style={{ fontSize: 12, color: C.gris, margin: 0, fontWeight: 300 }}>
+                  <p style={{ fontSize: 12, color: C.gris, margin: 0, fontWeight: 400 }}>
                     {detalle.maximo <= 3 ? `¡Últimas ${detalle.maximo} unidades!` : 'Disponible para envío inmediato.'}
                   </p>
                   <Boton full onClick={() => { agregar(detalle); setDetalle(null) }} disabled={(carrito[detalle.id] || 0) >= detalle.maximo}>
-                    {(carrito[detalle.id] || 0) >= detalle.maximo ? 'YA ESTÁ EN TU BOLSA' : 'AGREGAR A LA BOLSA'}
+                    {(carrito[detalle.id] || 0) >= detalle.maximo ? 'Ya está en tu bolsa' : 'Agregar a la bolsa'}
                   </Boton>
                 </>
               ) : (
                 <div className="flex flex-col gap-3">
-                  <span style={{ fontSize: 11, letterSpacing: '0.3em', color: C.rojo }}>AGOTADO</span>
+                  <span style={{ fontSize: 13, color: C.rojo }}>Agotado</span>
                   <a href={whatsapp ? waUrl(whatsapp, `Hola Euphoria ⚡ ¿van a volver a tener ${detalle.nombre}${detalle.color ? ` en ${detalle.color}` : ''}?`) : INSTAGRAM} target="_blank" rel="noopener noreferrer"
-                    style={{ fontSize: 13, color: C.tinta, fontWeight: 300 }}>
+                    style={{ fontSize: 13, color: C.tinta, fontWeight: 400 }}>
                     Avísame cuando vuelva →
                   </a>
                 </div>
@@ -912,11 +874,11 @@ export default function App() {
       {panel !== 'cerrado' && (
         <div className="fixed inset-0 z-50 flex justify-end" style={{ background: 'rgba(20,18,15,0.6)' }} onClick={() => !enviando && setPanel('cerrado')}>
           <aside className="w-full sm:w-[440px] h-full flex flex-col" style={{ background: C.crema }} onClick={e => e.stopPropagation()}>
-            <header className="flex items-center justify-between px-6 h-16" style={{ background: C.tinta, color: C.crema }}>
-              <span style={{ fontFamily: SERIF, fontSize: 20 }}>
+            <header className="flex items-center justify-between px-6 h-16" style={{ background: '#fff', color: C.tinta, borderBottom: `1px solid ${C.linea}` }}>
+              <span style={{ ...TIT, fontSize: 22, color: C.rojo }}>
                 {panel === 'carrito' ? 'Tu bolsa' : panel === 'datos' ? 'Datos de envío' : '¡Pedido recibido!'}
               </span>
-              <button onClick={() => setPanel('cerrado')} disabled={enviando} aria-label="Cerrar" style={{ background: 'none', border: 'none', color: C.crema, fontSize: 24, cursor: 'pointer' }}>×</button>
+              <button onClick={() => setPanel('cerrado')} disabled={enviando} aria-label="Cerrar" style={{ background: C.linea, border: 'none', color: C.tinta, width: 34, height: 34, borderRadius: 999, fontSize: 20, cursor: 'pointer' }}>×</button>
             </header>
 
             {panel === 'carrito' && (
@@ -925,21 +887,21 @@ export default function App() {
                   {lineas.length === 0 && (
                     <div className="flex flex-col items-center gap-5 py-16 text-center">
                       <Bolt w={22} h={36} color={C.borde} />
-                      <p style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 20, margin: 0, color: C.gris }}>Tu bolsa está vacía.</p>
-                      <Boton claro onClick={() => setPanel('cerrado')}>VER CATÁLOGO</Boton>
+                      <p style={{ ...TIT, fontSize: 20, margin: 0, color: C.gris }}>Tu bolsa está vacía.</p>
+                      <Boton claro onClick={() => setPanel('cerrado')}>Ver catálogo</Boton>
                     </div>
                   )}
                   {lineas.map(({ p, cantidad }) => (
                     <div key={p.id} className="flex gap-4 py-4" style={{ borderBottom: `1px solid ${C.borde}` }}>
-                      <div className="flex-none overflow-hidden" style={{ width: 64, height: 84, background: C.arena }}>
-                        {p.fotos[0] ? <img src={foto(p.fotos[0], 200)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center"><Bolt w={12} h={20} color="#D9CDB9" /></div>}
+                      <div className="flex-none overflow-hidden" style={{ width: 64, height: 84, background: C.arena, borderRadius: 12 }}>
+                        {p.fotos[0] ? <img src={foto(p.fotos[0], 200)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center"><Bolt w={12} h={20} color="#E6DCDC" /></div>}
                       </div>
                       <div className="flex-1 flex flex-col gap-1 min-w-0">
-                        <span style={{ fontFamily: SERIF, fontSize: 17, lineHeight: 1.2 }}>{p.nombre}</span>
-                        {p.detalle && <span style={{ fontSize: 11, color: C.gris, fontWeight: 300 }}>{p.detalle}</span>}
-                        {p.color && <span style={{ fontSize: 11, color: C.tinta, fontWeight: 400 }}>Color: {p.color}</span>}
+                        <span style={{ ...TIT, fontSize: 17, lineHeight: 1.2 }}>{p.nombre}</span>
+                        {p.detalle && <span style={{ fontSize: 13, color: C.gris, fontWeight: 400 }}>{p.detalle}</span>}
+                        {p.color && <span style={{ fontSize: 13, color: C.tinta, fontWeight: 400 }}>Color: {p.color}</span>}
                         <div className="flex items-center justify-between mt-auto">
-                          <div className="flex items-center" style={{ border: `1px solid ${C.borde}` }}>
+                          <div className="flex items-center" style={{ border: `1px solid ${C.borde}`, borderRadius: 999 }}>
                             <button onClick={() => cambiar(p.id, cantidad - 1)} aria-label="Quitar uno" style={{ width: 28, height: 28, background: 'none', border: 'none', cursor: 'pointer' }}>−</button>
                             <span style={{ width: 26, textAlign: 'center', fontSize: 13 }}>{cantidad}</span>
                             <button onClick={() => cambiar(p.id, cantidad + 1)} disabled={cantidad >= p.maximo} aria-label="Agregar uno" style={{ width: 28, height: 28, background: 'none', border: 'none', cursor: cantidad >= p.maximo ? 'not-allowed' : 'pointer', color: cantidad >= p.maximo ? C.borde : C.tinta }}>+</button>
@@ -953,13 +915,13 @@ export default function App() {
                 {lineas.length > 0 && (
                   <footer className="px-6 py-5 flex flex-col gap-4" style={{ borderTop: `1px solid ${C.borde}`, background: C.papel }}>
                     <div className="flex justify-between items-baseline">
-                      <span style={{ fontSize: 10, letterSpacing: '0.3em', color: C.gris }}>TOTAL PRODUCTOS</span>
-                      <span style={{ fontFamily: SERIF, fontSize: 26 }}>{pesos(total)}</span>
+                      <span style={{ fontSize: 13, color: C.gris }}>Total productos</span>
+                      <span style={{ ...TIT, fontSize: 26 }}>{pesos(total)}</span>
                     </div>
-                    <p style={{ fontSize: 12, color: C.gris, margin: 0, fontWeight: 300 }}>
+                    <p style={{ fontSize: 12, color: C.gris, margin: 0, fontWeight: 400 }}>
                       {catalogo?.mensajeEnvio || 'El costo de envío se confirma según tu ciudad.'}
                     </p>
-                    <Boton full onClick={() => setPanel('datos')}>CONTINUAR CON EL ENVÍO</Boton>
+                    <Boton full onClick={() => setPanel('datos')}>Continuar con el envío</Boton>
                   </footer>
                 )}
               </>
@@ -978,29 +940,29 @@ export default function App() {
                     ['ciudad', 'Ciudad / municipio', '', 'text', true, 'address-level2'],
                   ] as const).map(([k, label, span, type, req, ac]) => (
                     <label key={k} className={`flex flex-col gap-1 ${span}`}>
-                      <span style={{ fontSize: 9, letterSpacing: '0.26em', color: C.gris }}>{label.toUpperCase()}{req ? ' *' : ''}</span>
+                      <span style={{ fontSize: 13, fontWeight: 600, color: C.suave }}>{label}{req ? ' *' : ''}</span>
                       <input
                         type={type} required={req} autoComplete={ac} value={cliente[k]}
                         onChange={e => setCliente(c => ({ ...c, [k]: e.target.value }))}
-                        style={{ background: C.papel, border: `1px solid ${C.borde}`, padding: '10px 12px', fontSize: 14, fontFamily: SANS, outline: 'none' }}
+                        style={{ background: C.arena, border: `1px solid ${C.borde}`, borderRadius: 12, padding: '11px 14px', fontSize: 15, fontFamily: SANS, outline: 'none' }}
                       />
                     </label>
                   ))}
                   <label className="flex flex-col gap-1 col-span-2">
-                    <span style={{ fontSize: 9, letterSpacing: '0.26em', color: C.gris }}>DEPARTAMENTO *</span>
+                    <span style={{ fontSize: 13, fontWeight: 600, color: C.suave }}>Departamento *</span>
                     <select required value={cliente.departamento} onChange={e => setCliente(c => ({ ...c, departamento: e.target.value }))}
-                      style={{ background: C.papel, border: `1px solid ${C.borde}`, padding: '10px 12px', fontSize: 14, fontFamily: SANS, outline: 'none' }}>
+                      style={{ background: C.arena, border: `1px solid ${C.borde}`, borderRadius: 12, padding: '11px 14px', fontSize: 15, fontFamily: SANS, outline: 'none' }}>
                       <option value="">Selecciona…</option>
                       {DEPARTAMENTOS.map(d => <option key={d}>{d}</option>)}
                     </select>
                   </label>
                   <label className="flex flex-col gap-1 col-span-2">
-                    <span style={{ fontSize: 9, letterSpacing: '0.26em', color: C.gris }}>NOTAS (OPCIONAL)</span>
+                    <span style={{ fontSize: 13, fontWeight: 600, color: C.suave }}>Notas (opcional)</span>
                     <textarea rows={3} value={cliente.notas} onChange={e => setCliente(c => ({ ...c, notas: e.target.value }))}
                       placeholder="Es un regalo, apartamento, horario de entrega…"
-                      style={{ background: C.papel, border: `1px solid ${C.borde}`, padding: '10px 12px', fontSize: 14, fontFamily: SANS, outline: 'none', resize: 'vertical' }} />
+                      style={{ background: C.arena, border: `1px solid ${C.borde}`, borderRadius: 12, padding: '11px 14px', fontSize: 15, fontFamily: SANS, outline: 'none', resize: 'vertical' }} />
                   </label>
-                  <label className="col-span-2 flex items-start gap-3 cursor-pointer" style={{ fontSize: 12, color: C.tinta, fontWeight: 300, lineHeight: 1.55 }}>
+                  <label className="col-span-2 flex items-start gap-3 cursor-pointer" style={{ fontSize: 12, color: C.tinta, fontWeight: 400, lineHeight: 1.55 }}>
                     <input type="checkbox" required checked={aceptaDatos} onChange={e => setAceptaDatos(e.target.checked)} style={{ accentColor: C.rojo, marginTop: 3, flex: 'none' }} />
                     <span>
                       Autorizo a {RESPONSABLE.split(' · ')[0]} el tratamiento de mis datos personales para gestionar mi pedido y contactarme, según la{' '}
@@ -1016,12 +978,12 @@ export default function App() {
                 <footer className="px-6 py-5 flex flex-col gap-3" style={{ borderTop: `1px solid ${C.borde}`, background: C.papel }}>
                   {errorPedido && <p style={{ color: C.rojo, fontSize: 13, margin: 0 }}>{errorPedido}</p>}
                   <div className="flex justify-between items-baseline">
-                    <span style={{ fontSize: 10, letterSpacing: '0.3em', color: C.gris }}>{unidades} {unidades === 1 ? 'PIEZA' : 'PIEZAS'}</span>
-                    <span style={{ fontFamily: SERIF, fontSize: 24 }}>{pesos(total)}</span>
+                    <span style={{ fontSize: 13, color: C.gris }}>{unidades} {unidades === 1 ? 'pieza' : 'piezas'}</span>
+                    <span style={{ ...TIT, fontSize: 24 }}>{pesos(total)}</span>
                   </div>
                   <div className="flex gap-3">
-                    <Boton claro onClick={() => setPanel('carrito')} disabled={enviando}>VOLVER</Boton>
-                    <div className="flex-1"><Boton full type="submit" disabled={enviando || !lineas.length}>{enviando ? 'ENVIANDO…' : 'HACER PEDIDO'}</Boton></div>
+                    <Boton claro onClick={() => setPanel('carrito')} disabled={enviando}>Volver</Boton>
+                    <div className="flex-1"><Boton full type="submit" disabled={enviando || !lineas.length}>{enviando ? 'Enviando…' : 'Hacer pedido'}</Boton></div>
                   </div>
                 </footer>
               </form>
@@ -1030,21 +992,21 @@ export default function App() {
             {panel === 'listo' && resultado && (
               <div className="flex-1 flex flex-col items-center justify-center gap-6 px-8 text-center">
                 <Bolt w={30} h={50} />
-                <p style={{ fontFamily: SERIF, fontSize: 30, margin: 0, lineHeight: 1.15 }}>¡Gracias por elegir Euphoria!</p>
+                <p style={{ ...TIT, fontSize: 30, margin: 0, lineHeight: 1.15 }}>¡Gracias por elegir Euphoria!</p>
                 <div className="flex flex-col gap-1">
-                  <Etiqueta>TU NÚMERO DE PEDIDO</Etiqueta>
-                  <span style={{ fontFamily: SERIF, fontSize: 34, color: C.rojo }}>{resultado.numero}</span>
+                  <Etiqueta>Tu número de pedido</Etiqueta>
+                  <span style={{ ...TIT, fontSize: 34, color: C.rojo }}>{resultado.numero}</span>
                 </div>
-                <p style={{ fontSize: 14, color: C.gris, margin: 0, fontWeight: 300, lineHeight: 1.6 }}>
+                <p style={{ fontSize: 14, color: C.gris, margin: 0, fontWeight: 400, lineHeight: 1.6 }}>
                   Recibimos tu pedido por {pesos(resultado.total)}. Te contactaremos muy pronto para confirmar el pago y el envío.
                 </p>
                 {whatsapp && (
-                  <a href={waUrl(whatsapp, resultado.mensaje || `Hola Euphoria ⚡ hice el pedido ${resultado.numero}`)} target="_blank" rel="noopener noreferrer" className="hover:bg-[#a51e19] transition-colors"
-                    style={{ background: C.rojo, color: C.crema, fontSize: 11, letterSpacing: '0.26em', padding: '14px 24px', textDecoration: 'none', fontFamily: SANS }}>
-                    ENVIAR PEDIDO POR WHATSAPP
+                  <a href={waUrl(whatsapp, resultado.mensaje || `Hola Euphoria ⚡ hice el pedido ${resultado.numero}`)} target="_blank" rel="noopener noreferrer" className="hover:bg-[#4A0B16] transition-colors"
+                    style={{ background: C.rojo, color: '#fff', fontSize: 15, fontWeight: 600, padding: '14px 24px', borderRadius: 999, textDecoration: 'none', fontFamily: SANS }}>
+                    Enviar pedido por WhatsApp
                   </a>
                 )}
-                <Boton claro onClick={() => setPanel('cerrado')}>SEGUIR VIENDO</Boton>
+                <Boton claro onClick={() => setPanel('cerrado')}>Seguir viendo</Boton>
               </div>
             )}
           </aside>
